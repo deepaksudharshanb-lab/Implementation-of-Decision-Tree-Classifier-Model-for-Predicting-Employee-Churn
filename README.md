@@ -8,105 +8,96 @@ To write a program to implement the Decision Tree Classifier Model for Predictin
 2. Anaconda – Python 3.7 Installation / Jupyter notebook
 
 ## Algorithm
-1.Import the required Python libraries such as pandas, sklearn, and matplotlib.
-
-2.Load the dataset and check for missing values and data types.
-
-3.Encode categorical variables and select the input features and target variable.
-
-4.Split the dataset into training and testing sets and train the Decision Tree Classifier model.
-
-5.Predict the test data, calculate the accuracy, and display the Decision Tree visualization. 
-
+1.Import the required libraries and create/load the employee dataset containing features such as years of experience, monthly working hours, and salary with employee churn status.
+2.Split the dataset into training and testing sets.
+3.Train the Decision Tree Classifier using the training data and predict the employee churn status for the test data.
+4.Evaluate the model using accuracy and confusion matrix, and predict the churn status for a new employee.
 ## Program:
 ```
 /*
 Program to implement the Decision Tree Classifier Model for Predicting Employee Churn.
-Developed by: Dharshini R
-RegisterNumber:  212224220023
+Developed by: deepak sudharshan B
+RegisterNumber: 212225230045
 */
-
-import pandas as pd
-import matplotlib.pyplot as plt
-from sklearn.tree import DecisionTreeClassifier, plot_tree
-from sklearn.preprocessing import LabelEncoder
-from sklearn.model_selection import train_test_split
-from sklearn import metrics
-
-# Load dataset
-data = pd.read_csv(r"C:/Users/admin/ML/DATASET-20260129/Placement_Data.csv")
-
-print("\n===== FIRST 5 ROWS =====\n")
-print(data.head())
-
-print("\n===== DATASET INFO =====\n")
-print(data.info())
-
-print("\n===== MISSING VALUES =====\n")
-print(data.isnull().sum())
-
-# Remove unnecessary column
-data = data.drop("sl_no", axis=1)
-
-# Fill missing salary values
-data["salary"].fillna(data["salary"].median(), inplace=True)
-
-# Encode categorical values
-le = LabelEncoder()
-
-data["gender"] = le.fit_transform(data["gender"])
-data["ssc_b"] = le.fit_transform(data["ssc_b"])
-data["hsc_b"] = le.fit_transform(data["hsc_b"])
-data["hsc_s"] = le.fit_transform(data["hsc_s"])
-data["degree_t"] = le.fit_transform(data["degree_t"])
-data["workex"] = le.fit_transform(data["workex"])
-data["specialisation"] = le.fit_transform(data["specialisation"])
-data["status"] = le.fit_transform(data["status"])
-
-print("\n===== DATA AFTER ENCODING =====\n")
-print(data.head())
-
-# Features
-x = data[["ssc_p","hsc_p","degree_p","etest_p","mba_p"]]
-
-# Target
-y = data["status"]
-
-# Split data
-x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.2,random_state=100)
-
-# Model
-dt = DecisionTreeClassifier(criterion="entropy")
-dt.fit(x_train,y_train)
-
-# Prediction
-y_pred = dt.predict(x_test)
-
-# Accuracy
-accuracy = metrics.accuracy_score(y_test,y_pred)
-
-print("\n===== MODEL ACCURACY =====\n")
-print("Accuracy:",accuracy)
-
-# Decision Tree Visualization (Smaller and Clear)
-plt.figure(figsize=(16,8))
-plot_tree(dt,
-          feature_names=x.columns,
-          class_names=['Not Placed','Placed'],
-          filled=True,
-          fontsize=10,
-          max_depth=3)
-
-plt.title("Decision Tree for Placement Prediction")
-
-plt.show()
 ```
 
+
+```
+
+import numpy as np
+
+from sklearn.model_selection import train_test_split
+
+from sklearn.tree import DecisionTreeClassifier
+
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# Sample Dataset
+# Features: [Years of Experience, Monthly Working Hours, Salary (in thousands)]
+X = np.array([
+    [1, 180, 25],
+    [2, 200, 28],
+    [3, 210, 30],
+    [4, 190, 35],
+    [5, 170, 40],
+    [6, 160, 45],
+    [7, 150, 50],
+    [8, 140, 55],
+    [9, 130, 60],
+    [10, 120, 70]
+])
+
+# Target: 0 = Stay, 1 = Churn
+y = np.array([1, 1, 1, 1, 0, 0, 0, 0, 0, 0])
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train Decision Tree Classifier
+model = DecisionTreeClassifier(criterion='gini', random_state=42)
+
+model.fit(X_train, y_train)
+
+# Prediction
+y_pred = model.predict(X_test)
+
+# Accuracy
+accuracy = accuracy_score(y_test, y_pred)
+
+print("Actual Churn Status:")
+
+print(y_test)
+
+print("\nPredicted Churn Status:")
+
+print(y_pred)
+
+print("\nAccuracy: {:.2f}%".format(accuracy * 100))
+
+print("\nConfusion Matrix:")
+
+print(confusion_matrix(y_test, y_pred))
+
+# Predict for a new employee
+new_employee = np.array([[4, 185, 36]])
+
+prediction = model.predict(new_employee)
+
+if prediction[0] == 1:
+
+    print("\nPrediction: Employee is likely to Churn")
+else:
+
+    print("\nPrediction: Employee is likely to Stay")
+```
+
+
 ## Output:
-<img width="757" height="337" alt="image" src="https://github.com/user-attachments/assets/957ec2b0-89b8-4e5a-aa6f-93b76d7b445e" />
-<img width="567" height="548" alt="image" src="https://github.com/user-attachments/assets/bd58d5e9-b859-4855-a099-6745e509969a" />
-<img width="848" height="742" alt="image" src="https://github.com/user-attachments/assets/3783d114-2c28-4dcf-ae33-f9a272d52e71" />
-<img width="1302" height="723" alt="image" src="https://github.com/user-attachments/assets/cdf0dd02-409c-4613-90b5-85e1589e37c4" />
+
+<img width="1024" height="765" alt="image" src="https://github.com/user-attachments/assets/44e467e6-c2bd-4f9c-a478-15ef03a3aee1" />
+
 
 ## Result:
 Thus the program to implement the  Decision Tree Classifier Model for Predicting Employee Churn is written and verified using python programming.
